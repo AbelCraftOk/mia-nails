@@ -1,0 +1,71 @@
+Quiero crear un sitio web en GitHub pages con assets .html, .js, etc. En lo que necesito que me ayudes ahora es en:
+1. Crearme un HTML con: {
+    - Una funcion para cambiar de pestañas, que oculte todos los elementos con la clase "container" (esta clase la van a ocupar las pestañas principales) y solo muestre el elemento con la ID mencionada, que el sistema de ocultar y mostrar se base en cambiar los estilos a "none" y a "block".
+    - Los estilos: {
+       - Para las pestañas, se llame: "container".
+       - Para los menus flotantes: que se ponga borroso el fondo (la pestaña donde estaba el usuario antes que le aparezca el menu).
+       - Botones: un boton para cualquier uso, otro color rojo para salir y etc. y otro para utilizar en cualquier lugar pero que no sea igual al primero.
+       - Para mi logo, que se haga un cuadrado con bordes bulebar y que tambien tena un marco blanco.
+       - Agrega: animaciones, colores pasteles (que esten relacionados al: violeta, al lila y al rosa).
+    }
+}
+//Luego de crearme los estilos y la funcion, crea un HTML, coloca el codigo que has creado, pero no pongas ningun texto ni nada de eso.
+//Luego te dare el codigo con el contenido que alla creado yo y te pedire que me ayudes a avanzar.
+//Configura la funcion para que permita que las pestañas sean <div> y tambien puedan tener cualquier ID y sigan funcionando correctamente.
+
+Crea una funcion que extraiga toda la informacion de la coleccion: "citas", con solo 3 filtros:
+- Filtro 1: en: "usuario: ", de contenido debe estar lo que dice el LET usuario.
+- Filtro 2: Se compara la fecha de hoy con la que aparece en: "vencimiento: ", el formato en el que la fecha aparece es DD/MM/YYYY, ej: 01/01/2026.
+- Filtro 3: en: "pendiente: " debe estar: "true".
+Luego de filtrar pueden pasar 2 cosas:
+1- Si no se encontraron documentos que hayan pasado el filtro, se generara como resultado en el div id "listaCitas", aparecera como resultado: "<p class="texto rojo>No se han encontrado Citas</p>".
+2- 2.1. Si se encontraron documentos que hayan pasado el filtro, se completara el formato con los datos de los documentos: //lo que esta entre "[]" son los datos del documento que se colocaran. "
+        Tipo de Servicio: [servicio]
+        Importe: $[a pagar] (pesos)
+        Metodo: [metodo]
+        Fecha: [vencimiento]
+        Horario: [horario]
+        <separador></separador>
+        "//aqui se volvera a completar el formato si se han pasado mas de 1 documento.
+   2.2. El resultado que se generara en "listaCitas" sera los formatos completados.
+
+Crea una fucnion que: 
+1- Recolecte todo lo respondido en los inputs: "nombre", "telefono", "fecha", "hora"
+2- Recolecte lo seleccionado en los selects: "servicio", "pago", "pagarServ"
+3- Que determine el valor del const: "impuesto" depeniendo de lo siguiente: {
+    Si en el select: "pago", se selecciono: "Cuenta DNI" o "Transferencia por Alias", el valor sera de "0".
+    Si en el select: "pago", se selecciono: "Efectivo", el valor sera de "500".
+}
+4- Que determine el valor del const: "nDeCita" haciendo lo siguiente: {
+    1- Recolectar el dato de: "Base de Datos > citas > N de citas > ultimaCita: ".
+    2- Al dato recolectado se le sumara 1: {dato recolectado} + 1 = "nDeCita".
+}
+5- Que determine el valor del const: "total" haciendo lo siguiente: {
+    Sumar: [impuesto] + [pagarServ] = "total".
+}
+6- Se complete el siguiente formato: "
+a pagar: [pagarServ] (number)
+horario: "[hora]" (cadena)
+impuesto: [impuesto] (number)
+metodo: "[pago]" (cadena)
+nDeCita: [nDeCita] (number)
+pagado: false (booleano)
+pendiente: true (booleano)
+servicio: "[servicio]" (cadena)
+total: [total] (number)
+usuario: "[nombre]" (cadena)
+vencimiento: "[fecha]" (cadena)
+"
+7- Al completar el formato, sea enviado a: "Base de Datos > citas > (nuevoDocumento)".
+8- Al completar el formato, se guarde como "infoCita" y sea enviado a: "citaEmbled(infoCita)".
+
+Crea la funcion: "citaEmbled(infoCita)":
+1- Que extraiga lo adjunto.
+2- Lo adjunto, sea enviado a una Webhook de discord. Esta Webhook esta cifrada por la funcion: "hookCifrada".
+
+Crea una funcion llamada: "finalizarPago" que: 
+1- Abra un alert donde el usaurio escriba el Numero de Su Cita.
+2- Se buscara en: "Base de Datos > citas > " un documento que tenga: "nDeCita: "(lo respondido en el alert).
+3- Al encontrar el documento, se cambiara el estado de "pagado: " a "true".
+4- Se ejecutara la funcion: "cerrarTodosMenus()".
+5- Se ejecutara la funcion: "mostrarPestaña('inicio')".
